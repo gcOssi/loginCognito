@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AWS Cognito Authentication Test - Learn how to implement secure user authentication with AWS Cognito">
+  <title>AWS Cognito Login - Authentication Test</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="auth-card">
+      <div class="logo">
+        <div class="logo-icon">🔐</div>
+        <h1>AWS Cognito Auth</h1>
+        <p class="subtitle">Secure authentication test project</p>
+      </div>
+
+      <div id="message" class="message"></div>
+
+      <!-- Authentication Forms -->
+      <div id="auth-forms">
+        <div class="tabs">
+          <button class="tab active" id="login-tab" onclick="switchTab('login')">Login</button>
+          <button class="tab" id="signup-tab" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form" class="form-section active">
+          <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <input 
+                type="email" 
+                id="login-email" 
+                placeholder="your.email@example.com" 
+                required
+              >
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input 
+                type="password" 
+                id="login-password" 
+                placeholder="Enter your password" 
+                required
+              >
+            </div>
+            <button type="submit" class="btn btn-primary" id="login-btn">
+              Sign In
+            </button>
+          </form>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div id="signup-form" class="form-section">
+          <form onsubmit="handleSignup(event)">
+            <div class="form-group">
+              <label for="signup-email">Email</label>
+              <input 
+                type="email" 
+                id="signup-email" 
+                placeholder="your.email@example.com" 
+                required
+              >
+            </div>
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <input 
+                type="password" 
+                id="signup-password" 
+                placeholder="Minimum 8 characters" 
+                required
+                minlength="8"
+              >
+            </div>
+            <div class="form-group">
+              <label for="signup-name">Full Name</label>
+              <input 
+                type="text" 
+                id="signup-name" 
+                placeholder="John Doe" 
+                required
+              >
+            </div>
+            <button type="submit" class="btn btn-primary" id="signup-btn">
+              Create Account
+            </button>
+          </form>
+        </div>
+
+        <!-- Verification Form -->
+        <div id="verification-form" class="form-section verification-section">
+          <form onsubmit="handleVerification(event)">
+            <div class="form-group">
+              <label for="verification-code">Verification Code</label>
+              <input 
+                type="text" 
+                id="verification-code" 
+                placeholder="Enter 6-digit code" 
+                required
+                maxlength="6"
+              >
+            </div>
+            <button type="submit" class="btn btn-primary" id="verify-btn">
+              Verify Email
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- User Info (shown after login) -->
+      <div id="user-info" class="user-info">
+        <div class="user-avatar">👤</div>
+        <div class="user-email" id="user-email-display"></div>
+        <div class="user-status">✓ Authenticated</div>
+        <button class="btn btn-logout" onclick="handleLogout()">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.7/dist/amazon-cognito-identity.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
