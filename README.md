@@ -25,7 +25,7 @@ Before you begin, ensure you have:
 ### Step 1: Clone or Navigate to the Project
 
 ```bash
-cd /Users/gonzalocabrerabou/Documents/GitHub/loginCognito
+cd /loginCognito
 ```
 
 ### Step 2: Install Dependencies
